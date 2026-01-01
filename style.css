@@ -1,19 +1,24 @@
 @property --fx {
-  syntax: "<number>";
+  syntax: '<number>';
   initial-value: 1;
   inherits: true;
 }
 @property --fy {
-  syntax: "<number>";
+  syntax: '<number>';
   initial-value: 1;
   inherits: true;
 }
 @property --a {
-  syntax: "<angle>";
+  syntax: '<angle>';
   initial-value: 0deg;
   inherits: true;
 }
-html, body, main, div, article, figure {
+html,
+body,
+main,
+div,
+article,
+figure {
   display: grid;
 }
 
@@ -33,27 +38,34 @@ main {
   --sgn: sign(var(--dif));
   --lat: min(1, var(--abs));
   --sel: calc(1 - var(--lat));
-  --adj: max(0, var(--lat)*(2 - var(--abs)));
-  --out: calc(var(--lat)*(1 - var(--adj)));
+  --adj: max(0, var(--lat) * (2 - var(--abs)));
+  --out: calc(var(--lat) * (1 - var(--adj)));
   --vis: clamp(0, 3 - var(--abs), 1);
-  --fx: calc(var(--sel) + var(--adj)*0.2 + var(--out)*0.18);
-  --fy: calc(var(--sel) + var(--adj)*0.86 + var(--out)*0.76);
+  --fx: calc(var(--sel) + var(--adj) * 0.2 + var(--out) * 0.18);
+  --fy: calc(var(--sel) + var(--adj) * 0.86 + var(--out) * 0.76);
   grid-area: 1/1;
   place-self: center;
   overflow: hidden;
-  perspective-origin: calc((1 - var(--sgn))*50%);
+  perspective-origin: calc((1 - var(--sgn)) * 50%);
   perspective: 20em;
-  translate: calc(var(--dif)*4% + 			var(--sgn)*(1 + var(--lat)*0.2 + 				var(--out)*(0.2 + (2*(var(--abs) - 1) - 1)*0.18))*50%);
+  translate: calc(
+    var(--dif) * 4% + var(--sgn) *
+      (
+        1 + var(--lat) * 0.2 + var(--out) *
+          (0.2 + (2 * (var(--abs) - 1) - 1) * 0.18)
+      ) * 50%
+  );
   scale: var(--fx) var(--fy);
-  transition: translate 0.75s ease-out, perspective-origin 0s calc(var(--sel)*0.75s), scale 0.75s ease-out;
+  transition: translate 0.75s ease-out,
+    perspective-origin 0s calc(var(--sel) * 0.75s), scale 0.75s ease-out;
 }
 
 article {
-  --a: calc(var(--sgn)*10deg);
+  --a: calc(var(--sgn) * 10deg);
   overflow: hidden;
   margin: 0;
-  border-radius: calc(1em*cos(var(--a))/var(--fx))/calc(1em/var(--fy));
-  transform-origin: calc((1 + var(--sgn))*50%);
+  border-radius: calc(1em * cos(var(--a)) / var(--fx)) / calc(1em / var(--fy));
+  transform-origin: calc((1 + var(--sgn)) * 50%);
   transform: matrix3d(1, 0, tan(var(--a)), 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
   transition: inherit;
   transition-property: --a, transform-origin, --fx, --fy;
@@ -62,7 +74,7 @@ article {
 figure {
   margin: 0;
   scale: cos(var(--a)) 1;
-  opacity: calc(1 - var(--abs)*.333);
+  opacity: calc(1 - var(--abs) * 0.333);
   transition: inherit;
   transition-property: opacity;
 }
@@ -71,6 +83,6 @@ img {
   width: min(64em, 40vw);
   aspect-ratio: 4/3;
   object-fit: cover;
-  scale: calc(1 + var(--lat)*.75);
+  scale: calc(1 + var(--lat) * 0.75);
   transition: scale 0.75s ease-out;
 }
