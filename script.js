@@ -7,7 +7,6 @@ function cell(_el, cls) {
 addEventListener('click', e => {
   let _t = e.target,
     _p = cell(_t, 'cell');
-
   if (_p)
     _p.parentNode.style.setProperty('--k', _p.style.getPropertyValue('--i'));
 });
