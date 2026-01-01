@@ -1,30 +1,76 @@
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue';
+@property --fx {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
 }
-
-a {
-  -webkit-tap-highlight-color: transparent;
+@property --fy {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+html, body, main, div, article, figure {
+  display: grid;
 }
 
 html {
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-body {
-  height: 100vh;
-  width: 100%;
-  background: #000;
   overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  place-content: center;
+  min-height: 100%;
+  background: #212121;
 }
 
+main {
+  filter: drop-shadow(2px 2px 5px);
+}
+
+.cell {
+  --dif: calc(var(--i) - var(--k));
+  --abs: abs(var(--dif));
+  --sgn: sign(var(--dif));
+  --lat: min(1, var(--abs));
+  --sel: calc(1 - var(--lat));
+  --adj: max(0, var(--lat)*(2 - var(--abs)));
+  --out: calc(var(--lat)*(1 - var(--adj)));
+  --vis: clamp(0, 3 - var(--abs), 1);
+  --fx: calc(var(--sel) + var(--adj)*0.2 + var(--out)*0.18);
+  --fy: calc(var(--sel) + var(--adj)*0.86 + var(--out)*0.76);
+  grid-area: 1/1;
+  place-self: center;
+  overflow: hidden;
+  perspective-origin: calc((1 - var(--sgn))*50%);
+  perspective: 20em;
+  translate: calc(var(--dif)*4% + 			var(--sgn)*(1 + var(--lat)*0.2 + 				var(--out)*(0.2 + (2*(var(--abs) - 1) - 1)*0.18))*50%);
+  scale: var(--fx) var(--fy);
+  transition: translate 0.75s ease-out, perspective-origin 0s calc(var(--sel)*0.75s), scale 0.75s ease-out;
+}
+
+article {
+  --a: calc(var(--sgn)*10deg);
+  overflow: hidden;
+  margin: 0;
+  border-radius: calc(1em*cos(var(--a))/var(--fx))/calc(1em/var(--fy));
+  transform-origin: calc((1 + var(--sgn))*50%);
+  transform: matrix3d(1, 0, tan(var(--a)), 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  transition: inherit;
+  transition-property: --a, transform-origin, --fx, --fy;
+}
+
+figure {
+  margin: 0;
+  scale: cos(var(--a)) 1;
+  opacity: calc(1 - var(--abs)*.333);
+  transition: inherit;
+  transition-property: opacity;
+}
+
+img {
+  width: min(64em, 40vw);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  scale: calc(1 + var(--lat)*.75);
+  transition: scale 0.75s ease-out;
+}
